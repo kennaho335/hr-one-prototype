@@ -3,7 +3,7 @@
 <html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HR ONE · 移动端员工自助平台 · 设计规范原型</title>
+<title>晋升见习转正-移动端</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -3853,6 +3853,37 @@ body.ap-modal-active .tab-bar{display:none!important;opacity:0!important;pointer
 
 
 </style>
+<style id="promotion-v85-minimal-style">
+/* 8.5: 常用应用首页入口的晋升见习转正申请页，复用原调动表单行与底部弹层样式 */
+#dt-promotion-home .req { color: var(--ro) !important; }
+#dt-promotion-home .tr-v85-stack-card > .tr-fm-row { display: grid; grid-template-columns: minmax(0,1fr) auto auto; grid-template-areas: "label label label" "value chev edit" "error error error"; align-items: center; gap: 7px 8px; padding: 12px 14px; }
+#dt-promotion-home .tr-v85-stack-card > .tr-fm-row .tr-fm-lb { grid-area: label; width: auto; white-space: normal; overflow-wrap: anywhere; }
+#dt-promotion-home .tr-v85-stack-card > .tr-fm-row .tr-fm-vl { grid-area: value; width: 100%; min-height: 32px; display: flex; align-items: center; justify-content: flex-start; text-align: left; white-space: normal; overflow: visible; word-break: break-word; }
+#dt-promotion-home .tr-v85-stack-card > .tr-fm-row.clickable .tr-fm-vl:not(.readonly) { color: var(--c9); font-weight: 600; }
+#dt-promotion-home .tr-v85-stack-card > .tr-fm-row .chev { grid-area: chev; align-self: center; }
+#dt-promotion-home .tr-v85-stack-card > .tr-fm-row .tr-edit-ic { grid-area: edit; align-self: center; }
+#dt-promotion-home .tr-v85-stack-card > .tr-fm-row .tr-error-msg { grid-area: error; }
+#dt-promotion-home .tr-v85-stack-card > .tr-fm-row .tr-fm-vl.readonly { text-align: left; }
+#dt-promotion-home .tr-v85-perf-list { display: grid; gap: 0; }
+#dt-promotion-home .tr-v85-perf-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--dv); }
+#dt-promotion-home .tr-v85-perf-row:last-child { border-bottom: 0; }
+#dt-promotion-home .tr-v85-perf-cell { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+#dt-promotion-home .tr-v85-perf-cell .tr-fm-lb { width: auto; font-size: 13px; }
+#dt-promotion-home .tr-v85-perf-cell .tr-fm-vl.readonly { text-align: left; width: 100%; min-height: 36px; display: flex; align-items: center; justify-content: flex-start; padding: 7px 8px; }
+#dt-promotion-home .tr-v85-result-tag { display: inline-flex; align-items: center; max-width: 100%; min-height: 22px; padding: 2px 7px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.35; white-space: normal; }
+#dt-promotion-home .tr-v85-result-tag.orange { color: #B45309; background: #FFF7ED; border: 1px solid #FDBA74; }
+#dt-promotion-home .tr-v85-result-tag.blue { color: #1D4ED8; background: #EFF6FF; border: 1px solid #93C5FD; }
+#dt-promotion-home .tr-v85-result-tag.black { color: #111827; background: #F3F4F6; border: 1px solid #D1D5DB; }
+#dt-promotion-home .tr-v85-perf-error-row { display: none; min-height: 24px; padding-top: 0; }
+#dt-promotion-home .tr-v85-perf-error-row.tr-field-error { display: flex; }
+#dt-promotion-home .tr-v85-perf-error-row .tr-error-msg { display: block; text-align: right; }
+#app.tr-v85-promo-date-active:has(#dt-promotion-home.show):not(:has(#dt-transfer.show)):not(:has(#dt-ap-transfer.show)) #trDateTimeSheet.tr-sheet.show,
+#app.tr-v85-promo-date-active:has(#dt-promotion-home.show):not(:has(#dt-transfer.show)):not(:has(#dt-ap-promotion.show)) #trDateTimeSheet.tr-sheet.show,
+#app.tr-v85-promo-date-active #trDateTimeSheet.tr-sheet.show { visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; opacity: 1 !important; z-index: 10041 !important; }
+#app.tr-v85-promo-date-active:has(#dt-promotion-home.show):not(:has(#dt-transfer.show)):not(:has(#dt-ap-transfer.show)) #trSheetMask.tr-sheet-mask.show,
+#app.tr-v85-promo-date-active:has(#dt-promotion-home.show):not(:has(#dt-transfer.show)):not(:has(#dt-ap-promotion.show)) #trSheetMask.tr-sheet-mask.show,
+#app.tr-v85-promo-date-active #trSheetMask.tr-sheet-mask.show { opacity: 1 !important; pointer-events: auto !important; z-index: 10040 !important; }
+</style>
 </head>
 <body>
 <div class="iph" id="app">
@@ -5290,16 +5321,33 @@ body.ap-modal-active .tab-bar{display:none!important;opacity:0!important;pointer
         </div>
         <div class="tr-scroll">
           <div class="tr-ct">
-            <!-- 晋升信息 -->
             <div class="tr-panel">
-              <div class="tr-sec">晋升信息</div>
-              <div class="tr-fm-card">
-                <div class="tr-fm-row clickable" onclick="trPromoOpenTypeSheet(&#39;home&#39;)"><span class="tr-fm-lb"><span class="req">*</span>异动类型</span><span class="tr-fm-vl" id="trPromoHome_Type">见习期转正</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"></path></svg></span></div>
-                <div class="tr-fm-row"><span class="tr-fm-lb">晋升见习开始日期</span><span class="tr-fm-vl readonly" id="trPromoHome_Start" style="font-family:var(--m)">2026/06/01</span></div>
-                <div class="tr-fm-row"><span class="tr-fm-lb">晋升见习结束日期</span><span class="tr-fm-vl readonly" id="trPromoHome_End" style="font-family:var(--m)">2026/09/01</span></div>
+              <div class="tr-sec">员工信息</div>
+              <div class="tr-fm-card tr-v85-stack-card">
+                <div class="tr-fm-row clickable" onclick="trPromoOpenPerson(&#39;home&#39;)"><span class="tr-fm-lb"><span class="req">*</span>员工</span><span class="tr-fm-vl" id="trPromoHome_Val">陈思远（cs013）</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"></path></svg></span></div>
+                <div class="tr-fm-row"><span class="tr-fm-lb"><span class="req">*</span>工号</span><span class="tr-fm-vl readonly" id="trPromoHome_No">cs013</span></div>
+                <div class="tr-fm-row"><span class="tr-fm-lb"><span class="req">*</span>职位</span><span class="tr-fm-vl readonly" id="trPromoHome_Pos">产品经理</span></div>
+                <div class="tr-fm-row"><span class="tr-fm-lb"><span class="req">*</span>职级</span><span class="tr-fm-vl readonly" id="trPromoHome_Level">P5</span></div>
+                <div class="tr-fm-row"><span class="tr-fm-lb"><span class="req">*</span>入职日期</span><span class="tr-fm-vl readonly" id="trPromoHome_EntryDate" style="font-family:var(--m)">2024/07/01</span></div>
+                <div class="tr-fm-row"><span class="tr-fm-lb"><span class="req">*</span>部门全称</span><span class="tr-fm-vl readonly" id="trPromoHome_Dept">集团总部 / 产品中心 / AI产品部</span></div>
               </div>
             </div>
-            <!-- 附件 -->
+            <div class="tr-panel">
+              <div class="tr-sec">晋升信息</div>
+              <div class="tr-fm-card tr-v85-stack-card">
+                <div class="tr-fm-row clickable" onclick="trPromoOpenTypeSheet(&#39;home&#39;)"><span class="tr-fm-lb"><span class="req">*</span>业务类型</span><span class="tr-fm-vl" id="trPromoHome_Type">晋升见习转正</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"></path></svg></span></div>
+                <div class="tr-fm-row"><span class="tr-fm-lb"><span class="req">*</span>晋升见习开始日期</span><span class="tr-fm-vl readonly" id="trPromoHome_Start" style="font-family:var(--m)">2026/06/01</span></div>
+                <div class="tr-fm-row"><span class="tr-fm-lb"><span class="req">*</span>晋升见习预计结束日期</span><span class="tr-fm-vl readonly" id="trPromoHome_End" style="font-family:var(--m)">2026/09/01</span></div>
+                <div class="tr-fm-row clickable" onclick="trPromoHomeOpenActualEndDateTimeSheet()"><span class="tr-fm-lb"><span class="req">*</span>晋升见习实际结束日期</span><span class="tr-fm-vl tr-placeholder" id="trPromoHome_ActualEnd">请选择</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"></path></svg></span><span class="tr-edit-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></span></div>
+              </div>
+            </div>
+            <div class="tr-panel">
+              <div class="tr-sec">晋升见习期间绩效考核周期和结果</div>
+              <div class="tr-fm-card">
+                <div class="tr-v85-perf-list" id="trPromoHome_PerfList"></div>
+                <div class="tr-fm-row tr-v85-perf-error-row" id="trPromoHome_PerfErrorRow"><div class="tr-error-msg">必填项不能为空</div></div>
+              </div>
+            </div>
             <div class="tr-panel">
               <div class="tr-sec">附件</div>
               <div class="tr-fm-card">
@@ -5596,16 +5644,9 @@ body.ap-modal-active .tab-bar{display:none!important;opacity:0!important;pointer
         </div>
         <!-- 晋升信息 -->
         <div class="tr-ap-panel" id="trApPromoPanel0">
-          <div class="tr-ap-lite-info" id="trApPromoLiteInfo">
-            <div class="tr-ap-lite-main" onclick="toggleTrApPromoLiteInfo()">
-              <span class="tr-ap-lite-lb">申请人</span><span class="tr-ap-lite-val">陈思远</span>
-              <svg class="tr-ap-lite-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"></path></svg>
-            </div>
-            <div class="tr-ap-lite-more">
-              <div class="tr-ap-lite-row"><span class="lb">审批主题</span><span class="vl">陈思远的晋升见习转正</span></div>
-              <div class="tr-ap-lite-row"><span class="lb">当前节点</span><span class="vl">直接上级 待审批</span></div>
-              <div class="tr-ap-lite-row"><span class="lb">单据编号</span><span class="vl mono">ZTJT-JS-202606300912</span></div>
-              <div class="tr-ap-lite-row"><span class="lb">创建时间</span><span class="vl mono">2026-06-30 18:52</span></div>
+                    <div class="tr-ap-lite-info" id="trApPromoLiteInfo">
+            <div class="tr-ap-lite-main">
+              <span class="tr-ap-lite-lb">单据信息</span><span class="tr-ap-lite-val">ZTJT-JS-202606300912</span>
             </div>
           </div>
 
@@ -6369,7 +6410,7 @@ function approvalProcessTitle(item){
   if(!kind) return '';
   var applicant=String(item && (item.applicant||item.employee||item.name) || '').trim();
   if(!applicant || applicant==='自己' || applicant==='我') applicant='我';
-  return '请审批：'+applicant+'的'+kind+'流程';
+  return '<strong>【请审批】</strong>'+applicant+'的'+kind+'流程';
 }
 function approvalProcessPlainTitle(item){
   var kind=approvalProcessKind(item);
@@ -7182,16 +7223,7 @@ function qaRenderGroupSection(group,mode){
     '<div class="qa-menu-grid">'+visible.map(function(k){return qaAppButton(k,mode);}).join('')+'</div></div>';
 }
 /* ═══ 更多页面：入口卡片与子页面 ═══ */
-var QA_ENTRY_CARDS = [
-  {key:'team',title:'我的团队',buttons:[
-    {key:'teamArchive',label:'团队档案',bg:'var(--pr50)',stroke:'#2563EB',subPage:'teamArchive',svg:'<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>'},
-    {key:'teamTrip',label:'团队出差',bg:'var(--cy50)',stroke:'#06B6D4',subPage:null,svg:'<path d="M3 12h4l3-9 4 18 3-9h4"/>'}
-  ]},
-  {key:'hr',title:'我的人事',buttons:[
-    {key:'myArchive',label:'我的档案',bg:'var(--em50)',stroke:'#10B981',subPage:null,svg:'<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>'},
-    {key:'hrApply',label:'人事申请',bg:'var(--vi50)',stroke:'#8B5CF6',subPage:'hrApply',svg:'<path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9"/>'}
-  ]}
-];
+var QA_ENTRY_CARDS = [];
 var QA_SUB_PAGES = {
   teamArchive:{title:'团队档案',items:[
     {label:'转正',bg:'var(--em50)',stroke:'#10B981',action:'',svg:'<path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/>'},
@@ -14593,4 +14625,546 @@ setTimeout(handleServiceDeskJump, 260);
 </script>
 
 
+<script id="promotion-v85-minimal-script">
+(function(){
+  var personData = [
+    {label:'陈思远',value:'陈思远（cs013）',avatar:'陈',meta:'cs013 · 产品经理 · AI产品部 · 本人',no:'cs013',pos:'产品经理',level:'P5',date:'2024/07/01',dept:'集团总部 / 产品中心 / AI产品部',start:'2026/06/01',end:'2026/09/01',roles:['employee','deptHead','hrbp'],relation:'self'},
+    {label:'李明辉',value:'李明辉（lm020）',avatar:'李',meta:'lm020 · 产品专员 · AI产品部 · 直接下级',no:'lm020',pos:'产品专员',level:'P4',date:'2025/03/18',dept:'集团总部 / 产品中心 / AI产品部',start:'2026/05/01',end:'2026/08/01',roles:['deptHead','hrbp'],relation:'subordinate'},
+    {label:'刘佳琪',value:'刘佳琪（lj031）',avatar:'刘',meta:'lj031 · 交互设计师 · AI产品部 · 间隔下级',no:'lj031',pos:'交互设计师',level:'P4',date:'2024/11/12',dept:'集团总部 / 产品中心 / AI产品部 / 体验组',start:'2026/06/01',end:'2026/09/01',roles:['deptHead','hrbp'],relation:'indirect'},
+    {label:'宋佳',value:'宋佳（sj108）',avatar:'宋',meta:'sj108 · HR专员 · 人力资源部 · HRBP数据范围',no:'sj108',pos:'HR专员',level:'P4',date:'2023/09/06',dept:'集团总部 / 人力资源部 / 共享服务组',start:'2026/04/01',end:'2026/07/01',roles:['hrbp'],relation:'hrScope'},
+    {label:'张婷',value:'张婷（zt33512）',avatar:'张',meta:'zt33512 · 客户经理 · 销售部 · HRBP数据范围',no:'zt33512',pos:'客户经理',level:'P5',date:'2025/06/03',dept:'销售部 / 华北区域',start:'2026/07/01',end:'2026/10/01',roles:['hrbp'],relation:'hrScope'},
+    {label:'周明',value:'周明（zm24701）',avatar:'周',meta:'zm24701 · 仓储运营 · 美东3号仓 · HRBP数据范围',no:'zm24701',pos:'仓储运营',level:'P3',date:'2021/09/15',dept:'供应链中心 / 美东3号仓',start:'2026/06/01',end:'2026/09/01',roles:['hrbp'],relation:'hrScope'}
+  ];
+  var perfSource = {
+    '陈思远': {'2026年06月':'符合预期','2026年07月':'符合预期+','2026年08月':'超出预期','2026年09月':'绩效流程未完结'},
+    '李明辉': {'2026年05月':'符合预期-','2026年06月':'符合预期','2026年07月':'符合预期','2026年08月':'绩效流程未完结'},
+    '刘佳琪': {'2026年06月':'符合预期','2026年07月':'超出预期','2026年08月':'符合预期+','2026年09月':'绩效流程未完结'},
+    '宋佳': {'2026年04月':'符合预期','2026年05月':'符合预期-','2026年06月':'符合预期','2026年07月':'绩效流程未完结'},
+    '张婷': {'2026年07月':'符合预期+','2026年08月':'符合预期','2026年09月':'符合预期','2026年10月':'绩效流程未完结'},
+    '周明': {'2026年06月':'符合预期','2026年07月':'符合预期-','2026年08月':'符合预期','2026年09月':'绩效流程未完结'}
+  };
+  function esc(v){ return String(v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+  function pad2(v){ return String(v).padStart(2,'0'); }
+  function getRole(){
+    var q=(location.search.match(/[?&]role=([^&]+)/)||[])[1];
+    var role=decodeURIComponent(q || document.body.getAttribute('data-promo-role') || window.trPromoHomeCurrentRole || 'employee');
+    if(role==='leader') role='deptHead';
+    if(['employee','deptHead','hrbp'].indexOf(role)<0) role='employee';
+    window.trPromoHomeCurrentRole=role;
+    return role;
+  }
+  function roleOptions(){ var role=getRole(); return personData.filter(function(p){ return p.roles.indexOf(role)>=0; }); }
+  function cleanName(v){ return String(v||'').replace(/（.*$/,'').trim(); }
+  function fieldText(id){
+    var el=document.getElementById(id);
+    if(!el || (el.classList&&el.classList.contains('tr-placeholder'))) return '';
+    return String(el.textContent||el.value||'').trim();
+  }
+  function parseDate(v){ var m=String(v||'').match(/(\d{4})[-\/年](\d{1,2})[-\/月](\d{1,2})/); return m?new Date(Number(m[1]),Number(m[2])-1,Number(m[3])):null; }
+  function months(startText,endText){
+    var start=parseDate(startText), end=parseDate(endText); if(!start||!end||start>end) return [];
+    var y=start.getFullYear(), m=start.getMonth(), ey=end.getFullYear(), em=end.getMonth(), arr=[];
+    while((y<ey||(y===ey&&m<=em)) && arr.length<18){ arr.push(y+'年'+pad2(m+1)+'月'); m++; if(m>11){m=0;y++;} }
+    return arr;
+  }
+  function resultClass(v){ if(v==='超出预期') return 'blue'; if(v==='绩效流程未完结') return 'black'; return 'orange'; }
+  function setText(id,v,placeholder){ var el=document.getElementById(id); if(!el) return; el.textContent=v; el.classList.toggle('tr-placeholder',!!placeholder); if(!placeholder && typeof trClearFieldError==='function') trClearFieldError(id); }
+  function setPerfError(msg){ var row=document.getElementById('trPromoHome_PerfErrorRow'); if(!row) return; row.classList.toggle('tr-field-error',!!msg); var err=row.querySelector('.tr-error-msg'); if(err) err.textContent=msg||''; }
+  window.trPromoHomeRefreshPerf = function(){
+    var person=cleanName(fieldText('trPromoHome_Val')) || '陈思远';
+    var source=perfSource[person] || {};
+    window.trPromoHomePerfRows = months(fieldText('trPromoHome_Start'), fieldText('trPromoHome_End')).map(function(cycle){ return {cycle:cycle,result:source[cycle]||'绩效流程未完结'}; });
+    window.trPromoHomeRenderPerfRows();
+  };
+  window.trPromoHomeRenderPerfRows = function(){
+    var box=document.getElementById('trPromoHome_PerfList'); if(!box) return;
+    box.innerHTML=(window.trPromoHomePerfRows||[]).map(function(row){
+      return '<div class="tr-v85-perf-row">'
+        + '<div class="tr-v85-perf-cell"><span class="tr-fm-lb"><span class="req">*</span>考核周期</span><span class="tr-fm-vl readonly">'+esc(row.cycle)+'</span></div>'
+        + '<div class="tr-v85-perf-cell"><span class="tr-fm-lb"><span class="req">*</span>考核结果</span><span class="tr-fm-vl readonly"><span class="tr-v85-result-tag '+resultClass(row.result)+'">'+esc(row.result)+'</span></span></div>'
+        + '</div>';
+    }).join('');
+    if((window.trPromoHomePerfRows||[]).length) setPerfError('');
+  };
+  var oldOpenPerson=window.trPromoOpenPerson;
+  window.trPromoOpenPerson=function(which){
+    if(which!=='home') return oldOpenPerson ? oldOpenPerson.apply(this,arguments) : undefined;
+    var cfg=window._trPromoCfg&&window._trPromoCfg.home; if(!cfg) return;
+    openGenericSelect({ title:'选择员工', fieldName:'选择员工', targetId:cfg.valId, searchPlaceholder:'搜索员工姓名或工号', allowClear:true, isPerson:true, searchFields:['label','meta'], options:roleOptions() });
+    window._trPromoPersonCtx='home';
+  };
+  var oldApplyPerson=window.trPromoApplyPerson;
+  window.trPromoApplyPerson=function(targetId,value){
+    if(targetId==='trPromoHome_Val' || window._trPromoPersonCtx==='home'){
+      var opts=personData.filter(function(p){ return p.value===value; });
+      var hit=opts[0]; if(!hit) return;
+      setText('trPromoHome_Val',hit.value,false);
+      setText('trPromoHome_No',hit.no,false);
+      setText('trPromoHome_Pos',hit.pos,false);
+      setText('trPromoHome_Level',hit.level,false);
+      setText('trPromoHome_EntryDate',hit.date,false);
+      setText('trPromoHome_Dept',hit.dept,false);
+      setText('trPromoHome_Start',hit.start,false);
+      setText('trPromoHome_End',hit.end,false);
+      window._trPromoPersonCtx=null;
+      window.trPromoHomeRefreshPerf();
+      return;
+    }
+    return oldApplyPerson ? oldApplyPerson.apply(this,arguments) : undefined;
+  };
+  var oldOpenType=window.trPromoOpenTypeSheet;
+  window.trPromoOpenTypeSheet=function(which){
+    if(which!=='home') return oldOpenType ? oldOpenType.apply(this,arguments) : undefined;
+    var cfg=window._trPromoCfg&&window._trPromoCfg.home; if(!cfg) return;
+    openGenericSelect({title:'业务类型',fieldName:'业务类型',targetId:cfg.typeId,searchPlaceholder:'搜索业务类型',allowClear:false,isPerson:false,options:[{label:'晋升见习转正',value:'晋升见习转正'}]});
+  };
+  function syncDateTimeWheelFromActual(){
+    var parsed=parseDate(fieldText('trPromoHome_ActualEnd')) || parseDate(fieldText('trPromoHome_End')) || (typeof trTodayParts==='function' ? null : new Date());
+    if(parsed) window.trDateTimeWheel={y:String(parsed.getFullYear()),m:pad2(parsed.getMonth()+1),d:pad2(parsed.getDate()),h:'00',min:'00'};
+    else if(typeof trTodayParts==='function'){ var t=trTodayParts(); window.trDateTimeWheel={y:t.y,m:t.m,d:t.d,h:'00',min:'00'}; }
+  }
+  function centerPromoDateTimeSelected(){
+    document.querySelectorAll('#trDateTimeSheet .tr-dt-col').forEach(function(col){
+      var selected=col.querySelector('.tr-dt-opt.sel');
+      if(!selected) return;
+      var nextTop=selected.offsetTop-(col.clientHeight-selected.offsetHeight)/2;
+      col.scrollTop=Math.max(0,nextTop);
+    });
+  }
+  function showPromoDateTimeSheet(){
+    var app=document.getElementById('app');
+    var mask=document.getElementById('trSheetMask');
+    var sheet=document.getElementById('trDateTimeSheet');
+    if(app) app.classList.add('tr-v85-promo-date-active');
+    if(mask) mask.classList.add('show');
+    if(sheet){
+      sheet.classList.remove('compact-pick');
+      sheet.classList.add('show');
+    }
+    setTimeout(centerPromoDateTimeSelected, 30);
+  }
+  function hidePromoDateTimeSheetFlag(){
+    var app=document.getElementById('app');
+    if(app) app.classList.remove('tr-v85-promo-date-active');
+  }
+  var oldCloseAllTrSheets=window.closeAllTrSheets;
+  window.closeAllTrSheets=function(){
+    hidePromoDateTimeSheetFlag();
+    window.trPromoHomeDateTimePicking=false;
+    return oldCloseAllTrSheets ? oldCloseAllTrSheets.apply(this,arguments) : undefined;
+  };
+  window.trPromoHomeOpenActualEndDateTimeSheet=function(){
+    if(typeof oldCloseAllTrSheets==='function') oldCloseAllTrSheets();
+    syncDateTimeWheelFromActual();
+    if(typeof trRenderDateTimeWheel==='function') trRenderDateTimeWheel();
+    var title=document.querySelector('#trDateTimeSheet .sh-title'); if(title) title.textContent='选择晋升见习实际结束日期';
+    window.trPromoHomeDateTimePicking=true;
+    showPromoDateTimeSheet();
+  };
+  var oldHasContext=window.trHasTransferSheetContext;
+  window.trHasTransferSheetContext=function(){ var home=document.getElementById('dt-promotion-home'); if(home&&home.classList.contains('show')) return true; return oldHasContext ? oldHasContext.apply(this,arguments) : false; };
+  var oldConfirmDateTime=window.trConfirmDateTime;
+  window.trConfirmDateTime=function(){
+    var home=document.getElementById('dt-promotion-home');
+    if(window.trPromoHomeDateTimePicking && home && home.classList.contains('show')){
+      var date=window.trDateTimeWheel.y+'-'+window.trDateTimeWheel.m+'-'+window.trDateTimeWheel.d;
+      setText('trPromoHome_ActualEnd',date,false);
+      window.trPromoHomeDateTimePicking=false;
+      hidePromoDateTimeSheetFlag();
+      if(typeof oldCloseAllTrSheets==='function') oldCloseAllTrSheets();
+      return;
+    }
+    return oldConfirmDateTime ? oldConfirmDateTime.apply(this,arguments) : undefined;
+  };
+  var oldClearDateTime=window.trClearDateTime;
+  window.trClearDateTime=function(){
+    var home=document.getElementById('dt-promotion-home');
+    if(window.trPromoHomeDateTimePicking && home && home.classList.contains('show')){
+      setText('trPromoHome_ActualEnd','请选择',true);
+      window.trPromoHomeDateTimePicking=false;
+      hidePromoDateTimeSheetFlag();
+      if(typeof oldCloseAllTrSheets==='function') oldCloseAllTrSheets();
+      return;
+    }
+    return oldClearDateTime ? oldClearDateTime.apply(this,arguments) : undefined;
+  };
+  var oldValidate=window.trPromoValidate;
+  window.trPromoValidate=function(which){
+    if(oldValidate && !oldValidate(which)) return false;
+    if(which==='home'){
+      var ids=['trPromoHome_Val','trPromoHome_No','trPromoHome_Pos','trPromoHome_Level','trPromoHome_EntryDate','trPromoHome_Dept','trPromoHome_Type','trPromoHome_Start','trPromoHome_End','trPromoHome_ActualEnd'];
+      var first='';
+      ids.forEach(function(id){ var bad=!fieldText(id); if(bad && !first) first=id; if(bad && typeof trSetFieldError==='function') trSetFieldError(id,'必填项不能为空'); else if(typeof trClearFieldError==='function') trClearFieldError(id); });
+      var perfBad=!(window.trPromoHomePerfRows||[]).length || (window.trPromoHomePerfRows||[]).some(function(row){ return !String(row.cycle||'').trim() || !String(row.result||'').trim(); });
+      setPerfError(perfBad?'必填项不能为空':'');
+      if(perfBad && !first) first='trPromoHome_PerfList';
+      if(first){ var node=document.getElementById(first); if(node&&node.scrollIntoView) node.scrollIntoView({block:'center',behavior:'smooth'}); return false; }
+    }
+    return true;
+  };
+  var oldOpenHome=window.openPromotionHome;
+  window.openPromotionHome=function(){
+    var ret=oldOpenHome ? oldOpenHome.apply(this,arguments) : undefined;
+    setTimeout(function(){ window.trPromoHomeRefreshPerf(); },80);
+    return ret;
+  };
+  if(window._trPromoCfg && window._trPromoCfg.home){ Object.assign(window._trPromoCfg.home,{valId:'trPromoHome_Val',noId:'trPromoHome_No',posId:'trPromoHome_Pos',dateId:'trPromoHome_EntryDate',deptId:'trPromoHome_Dept',typeId:'trPromoHome_Type',startId:'trPromoHome_Start',endId:'trPromoHome_End',attachGrid:'trPromoHome_AttachGrid',successId:'trPromoHome_Success',submitId:'trPromoHome_Submit',scope:'role'}); }
+  window.trPromoHomeRefreshPerf();
+})();
+</script>
+
+<style id="promotion-v85-approval-style">
+#dt-ap-promotion.tr-v85-promo-approval .req { color: var(--ro) !important; }
+#dt-ap-promotion.tr-v85-promo-approval .tr-scroll { padding-bottom: 0; }
+#dt-ap-promotion.tr-v85-promo-approval .tr-ct { padding: 0 0 12px; }
+#dt-ap-promotion.tr-v85-promo-approval .tr-panel { margin-bottom: 10px; scroll-margin-top: 54px; }
+#dt-ap-promotion.tr-v85-promo-approval .tr-fm-card { border-radius: 14px; border: 1px solid var(--bd); box-shadow: var(--sx); margin-bottom: 10px; background: var(--sf); overflow: hidden; }
+#dt-ap-promotion.tr-v85-promo-approval .tr-v85-stack-card > .tr-fm-row { display: grid; grid-template-columns: minmax(0,1fr) auto auto; grid-template-areas: "label label label" "value chev edit" "error error error"; align-items: center; gap: 7px 8px; padding: 12px 14px; }
+#dt-ap-promotion.tr-v85-promo-approval .tr-v85-stack-card > .tr-fm-row .tr-fm-lb { grid-area: label; width: auto; white-space: normal; overflow-wrap: anywhere; }
+#dt-ap-promotion.tr-v85-promo-approval .tr-v85-stack-card > .tr-fm-row .tr-fm-vl { grid-area: value; width: 100%; min-height: 32px; display: flex; align-items: center; justify-content: flex-start; text-align: left; white-space: normal; overflow: visible; word-break: break-word; }
+#dt-ap-promotion.tr-v85-promo-approval .tr-v85-stack-card > .tr-fm-row .chev { grid-area: chev; align-self: center; }
+#dt-ap-promotion.tr-v85-promo-approval .tr-v85-stack-card > .tr-fm-row .tr-edit-ic { grid-area: edit; align-self: center; }
+#dt-ap-promotion.tr-v85-promo-approval .tr-v85-stack-card > .tr-fm-row .tr-error-msg { grid-area: error; }
+#dt-ap-promotion.tr-v85-promo-approval .tr-v85-stack-card > .tr-fm-row .tr-fm-vl.readonly { text-align: left; }
+#dt-ap-promotion.tr-v85-promo-approval .tr-v85-perf-list { display: grid; gap: 0; }
+#dt-ap-promotion.tr-v85-promo-approval .tr-v85-perf-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--dv); }
+#dt-ap-promotion.tr-v85-promo-approval .tr-v85-perf-row:last-child { border-bottom: 0; }
+#dt-ap-promotion.tr-v85-promo-approval .tr-v85-perf-cell { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+#dt-ap-promotion.tr-v85-promo-approval .tr-v85-perf-cell .tr-fm-lb { width: auto; font-size: 13px; }
+#dt-ap-promotion.tr-v85-promo-approval .tr-v85-perf-cell .tr-fm-vl.readonly { text-align: left; width: 100%; min-height: 36px; display: flex; align-items: center; justify-content: flex-start; padding: 7px 8px; }
+#dt-ap-promotion.tr-v85-promo-approval .tr-v85-result-tag { display: inline-flex; align-items: center; max-width: 100%; min-height: 22px; padding: 2px 7px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.35; white-space: normal; }
+#dt-ap-promotion.tr-v85-promo-approval .tr-v85-result-tag.orange { color: #B45309; background: #FFF7ED; border: 1px solid #FDBA74; }
+#dt-ap-promotion.tr-v85-promo-approval .tr-v85-result-tag.blue { color: #1D4ED8; background: #EFF6FF; border: 1px solid #93C5FD; }
+#dt-ap-promotion.tr-v85-promo-approval .tr-v85-result-tag.black { color: #111827; background: #F3F4F6; border: 1px solid #D1D5DB; }
+#dt-ap-promotion.tr-v85-promo-approval .tr-v85-attach-file { min-height: 42px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--c9); }
+#dt-ap-promotion.tr-v85-promo-approval .tr-v85-edit-note { font-size: 11px; color: var(--pr); font-weight: 700; margin-left: 6px; }
+#app.tr-v85-promo-ap-date-active:has(#dt-ap-promotion.show):not(:has(#dt-transfer.show)):not(:has(#dt-ap-transfer.show)) #trDateTimeSheet.tr-sheet.show,
+#app.tr-v85-promo-ap-date-active:has(#dt-ap-promotion.show):not(:has(#dt-transfer.show)) #trDateTimeSheet.tr-sheet.show,
+#app.tr-v85-promo-ap-date-active #trDateTimeSheet.tr-sheet.show { visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; opacity: 1 !important; z-index: 10041 !important; }
+#app.tr-v85-promo-ap-date-active:has(#dt-ap-promotion.show):not(:has(#dt-transfer.show)):not(:has(#dt-ap-transfer.show)) #trSheetMask.tr-sheet-mask.show,
+#app.tr-v85-promo-ap-date-active:has(#dt-ap-promotion.show):not(:has(#dt-transfer.show)) #trSheetMask.tr-sheet-mask.show,
+#app.tr-v85-promo-ap-date-active #trSheetMask.tr-sheet-mask.show { opacity: 1 !important; pointer-events: auto !important; z-index: 10040 !important; }
+.dt-pg.tr-v85-success-active { overflow: hidden !important; }
+.dt-pg.tr-v85-success-active .tr-success-overlay.show { min-height: 100%; }
+</style>
+<script id="promotion-v85-approval-script">
+(function(){
+  function safe(v){return String(v == null ? '' : v);}
+  function esc(v){return safe(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+  function pad2(v){return String(v).padStart(2,'0');}
+  function cleanName(v){return safe(v).replace(/[（(].*?[）)]/g,'').trim();}
+  function isPromoItem(item){
+    var s=safe(item && (item.subject || item.processName || item.flowName || item.process));
+    return !!(item && (item.detail==='dt-ap-promotion' || (safe(item.type || item.flowKey)==='hr' && (s.indexOf('晋升见习转正')>-1 || s.indexOf('鏅嬪崌')>-1))));
+  }
+  function isPromoTodo(todo){
+    var s=safe(todo && (todo.processName || todo.subject));
+    return !!(todo && safe(todo.flowKey)==='hr' && (s.indexOf('晋升见习转正')>-1 || s.indexOf('鏅嬪崌')>-1 || safe(todo.detail)==='dt-ap-promotion'));
+  }
+  function firstPromoAp(){
+    try{
+      return (typeof _apActionItem!=='undefined' && isPromoItem(_apActionItem) && _apActionItem) ||
+        (typeof AP_DATA!=='undefined' && AP_DATA.find(function(d){return isPromoItem(d) && Number(d.tab)===0 && d.status==='pd';})) ||
+        (typeof AP_DATA!=='undefined' && AP_DATA.find(isPromoItem)) || null;
+    }catch(e){return null;}
+  }
+  function firstPromoTodo(){
+    try{return (typeof TODO_DATA!=='undefined' && TODO_DATA.find(isPromoTodo)) || null;}catch(e){return null;}
+  }
+  function promoApplicant(item){
+    var name=cleanName(item && (item.name || item.applicant || item.employee));
+    return name || '陈思远';
+  }
+  var oldKind=window.approvalProcessKind;
+  window.approvalProcessKind=function(item){
+    if(isPromoItem(item) || isPromoTodo(item)) return '晋升见习转正';
+    return oldKind ? oldKind.apply(this,arguments) : '';
+  };
+  window.approvalProcessTitle=function(item){
+    var kind=window.approvalProcessKind(item);
+    if(!kind) return '';
+    var applicant=promoApplicant(item);
+    var prefix=(item && (item.urged || item.urge || item.isUrge || item.todoUrged)) ? '【催办】【请审批】' : '【请审批】';
+    return '<strong>'+prefix+'</strong>'+esc(applicant)+'的'+esc(kind)+'流程';
+  };
+  window.approvalProcessPlainTitle=function(item){
+    var kind=window.approvalProcessKind(item);
+    if(!kind) return '';
+    var applicant=promoApplicant(item);
+    var prefix=(item && (item.urged || item.urge || item.isUrge || item.todoUrged)) ? '【催办】【请审批】' : '【请审批】';
+    return prefix+applicant+'的'+kind+'流程';
+  };
+  var oldApIsTransferFlow=window.apIsTransferFlow;
+  window.apIsTransferFlow=function(item){
+    if(isPromoItem(item)) return true;
+    return oldApIsTransferFlow ? oldApIsTransferFlow.apply(this,arguments) : false;
+  };
+  var oldApCurrentHandlerName=window.apCurrentHandlerName;
+  window.apCurrentHandlerName=function(item){
+    if(isPromoItem(item) && (item.status || 'pd') === 'pd') return item.currentHandler || item.currentApprover || '黄东升（WX21197）';
+    return oldApCurrentHandlerName ? oldApCurrentHandlerName.apply(this,arguments) : '';
+  };
+  var oldApCurrentHandlerInfo=window.apCurrentHandlerInfo;
+  window.apCurrentHandlerInfo=function(item){
+    if(isPromoItem(item) && (item.status || 'pd') === 'pd') return {name:'黄东升',workNo:'WX21197'};
+    return oldApCurrentHandlerInfo ? oldApCurrentHandlerInfo.apply(this,arguments) : null;
+  };
+
+  var promoPeople={
+    '陈思远':{no:'cs013',pos:'产品经理',level:'P5',entry:'2024/07/01',dept:'集团总部 / 产品中心 / AI产品部',start:'2026/06/01',end:'2026/09/01'},
+    '李明辉':{no:'lm020',pos:'产品专员',level:'P4',entry:'2025/03/18',dept:'集团总部 / 产品中心 / AI产品部',start:'2026/05/01',end:'2026/08/01'},
+    '刘佳琪':{no:'lj031',pos:'交互设计师',level:'P4',entry:'2024/11/12',dept:'集团总部 / 产品中心 / AI产品部 / 体验组',start:'2026/06/01',end:'2026/09/01'},
+    '宋佳':{no:'sj108',pos:'HR专员',level:'P4',entry:'2023/09/06',dept:'集团总部 / 人力资源部 / 共享服务组',start:'2026/04/01',end:'2026/07/01'},
+    '张娜':{no:'zt33512',pos:'客户经理',level:'P5',entry:'2025/06/03',dept:'销售部 / 华北区域',start:'2026/07/01',end:'2026/10/01'},
+    '周明':{no:'zm24701',pos:'仓储运营',level:'P3',entry:'2021/09/15',dept:'供应链中心 / 美东3号仓',start:'2026/06/01',end:'2026/09/01'}
+  };
+  var perfByName={
+    '陈思远':{'2026年06月':'符合预期','2026年07月':'符合预期+','2026年08月':'超出预期','2026年09月':'绩效流程未完结'},
+    '李明辉':{'2026年05月':'符合预期-','2026年06月':'符合预期','2026年07月':'符合预期','2026年08月':'绩效流程未完结'},
+    '刘佳琪':{'2026年06月':'符合预期','2026年07月':'超出预期','2026年08月':'符合预期+','2026年09月':'绩效流程未完结'},
+    '宋佳':{'2026年04月':'符合预期','2026年05月':'符合预期-','2026年06月':'符合预期','2026年07月':'绩效流程未完结'},
+    '张娜':{'2026年07月':'符合预期+','2026年08月':'符合预期','2026年09月':'符合预期','2026年10月':'绩效流程未完结'},
+    '周明':{'2026年06月':'符合预期','2026年07月':'符合预期-','2026年08月':'符合预期','2026年09月':'绩效流程未完结'}
+  };
+  function parseDate(v){var m=safe(v).match(/(\d{4})[-\/年](\d{1,2})[-\/月](\d{1,2})/);return m?new Date(Number(m[1]),Number(m[2])-1,Number(m[3])):null;}
+  function monthRows(name,start,end){
+    var s=parseDate(start), e=parseDate(end), rows=[];
+    if(!s||!e||s>e) return rows;
+    var y=s.getFullYear(), m=s.getMonth(), ey=e.getFullYear(), em=e.getMonth(), src=perfByName[name] || {};
+    while((y<ey || (y===ey && m<=em)) && rows.length<18){
+      var cycle=y+'年'+pad2(m+1)+'月';
+      rows.push({cycle:cycle,result:src[cycle] || '绩效流程未完结'});
+      m++; if(m>11){m=0;y++;}
+    }
+    return rows;
+  }
+  function resultClass(v){if(v==='超出预期') return 'blue'; if(v==='绩效流程未完结') return 'black'; return 'orange';}
+  function promoDataFromItem(item){
+    var name=promoApplicant(item);
+    var base=promoPeople[name] || promoPeople['陈思远'];
+    return Object.assign({}, base, {employee:name,type:'晋升见习转正',actual:window.trPromoApprovalActualEnd || safe(item && (item.actualEnd || item.actual || item.actualEndDate)) || base.actual || base.end || '2026-09-01'});
+  }
+  function canEditActualEnd(){
+    var ctx=(typeof _apCtx!=='undefined' && _apCtx) || {};
+    return Number(ctx.tab)===0 && (ctx.status || 'pd')==='pd';
+  }
+  function row(label,value,required,clickable,id){
+    var val=value ? esc(value) : '请选择';
+    var cls='tr-fm-row'+(clickable?' clickable':'');
+    var on=clickable?' onclick="trPromoApOpenActualEndDateTimeSheet()"':'';
+    var vcls=value ? 'tr-fm-vl readonly' : 'tr-fm-vl tr-placeholder';
+    return '<div class="'+cls+'"'+on+'><span class="tr-fm-lb">'+(required?'<span class="req">*</span>':'')+esc(label)+'</span><span class="'+vcls+'" id="'+id+'">'+val+'</span>'+(clickable?'<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"></path></svg></span><span class="tr-edit-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></span>':'')+'</div>';
+  }
+  function renderPerf(rows){
+    return rows.map(function(r){
+      return '<div class="tr-v85-perf-row"><div class="tr-v85-perf-cell"><span class="tr-fm-lb"><span class="req">*</span>考核周期</span><span class="tr-fm-vl readonly">'+esc(r.cycle)+'</span></div><div class="tr-v85-perf-cell"><span class="tr-fm-lb"><span class="req">*</span>考核结果</span><span class="tr-fm-vl readonly"><span class="tr-v85-result-tag '+resultClass(r.result)+'">'+esc(r.result)+'</span></span></div></div>';
+    }).join('');
+  }
+  window.trPromoApRenderForm=function(){
+    var pg=document.getElementById('dt-ap-promotion');
+    var panel=document.getElementById('trApPromoPanel0');
+    if(!pg||!panel) return;
+    var item=firstPromoAp() || {};
+    var data=promoDataFromItem(item);
+    var editable=canEditActualEnd();
+    pg.classList.add('tr-v85-promo-approval','transfer-style');
+    var actual=data.actual || window.trPromoApprovalActualEnd || '';
+    var rows=monthRows(data.employee,data.start,data.end);
+    panel.innerHTML =
+      '<div class="tr-ap-lite-info open" id="trApPromoLiteInfo">'+
+        '<div class="tr-ap-lite-main"><span class="tr-ap-lite-lb">单据信息</span><span class="tr-ap-lite-val">ZTJT-JS-202606300912</span></div>'+
+      '</div>'+
+      '<div class="tr-panel" id="trApPromoSec1"><div class="tr-sec">员工信息</div><div class="tr-fm-card tr-v85-stack-card">'+
+        row('员工',data.employee+'（'+data.no+'）',true,false,'trPromoAp_Employee')+
+        row('工号',data.no,true,false,'trPromoAp_No')+
+        row('职位',data.pos,true,false,'trPromoAp_Pos')+
+        row('职级',data.level,true,false,'trPromoAp_Level')+
+        row('入职日期',data.entry,true,false,'trPromoAp_EntryDate')+
+        row('部门全称',data.dept,true,false,'trPromoAp_Dept')+
+      '</div></div>'+
+      '<div class="tr-panel"><div class="tr-sec">晋升信息</div><div class="tr-fm-card tr-v85-stack-card">'+
+        row('业务类型',data.type,true,false,'trPromoAp_Type')+
+        row('晋升见习开始日期',data.start,true,false,'trPromoAp_Start')+
+        row('晋升见习预计结束日期',data.end,true,false,'trPromoAp_End')+
+        row('晋升见习实际结束日期',actual,true,editable,'trPromoAp_ActualEnd')+
+      '</div></div>'+
+      '<div class="tr-panel"><div class="tr-sec">晋升见习期间绩效考核周期和结果</div><div class="tr-fm-card"><div class="tr-v85-perf-list">'+renderPerf(rows)+'</div></div></div>'+
+      '<div class="tr-panel"><div class="tr-sec">附件</div><div class="tr-fm-card"><div class="tr-v85-attach-file"><span>晋升见习转正审批表.pdf</span><span class="tr-v85-edit-note">附件上传</span></div></div></div>';
+  };
+
+  function exactUser(name, initial, workNo, endTime){
+    return Object.assign(trApUserObj(name, initial, workNo || '', ''), {endTime:endTime || '', inlineWorkNo:true});
+  }
+  window.renderApPromotionRecord=function(){
+    var box=document.getElementById('trApPromoTimeline');
+    if(!box) return;
+    if(typeof _apCtx==='undefined' || !_apCtx) _apCtx={tab:0,status:'pd'};
+    var status=_apCtx.status || 'pd';
+    var stamp=document.querySelector('#dt-ap-promotion .tr-ap-stamp');
+    if(stamp){
+      var labels={pd:'审批中',ok:'同意',btg:'不同意',zz:'已作废',rj:'已撤回',bh:'已驳回'};
+      stamp.textContent=labels[status] || '审批中';
+      stamp.className='tr-ap-stamp '+status;
+    }
+    window.trPromoApRenderForm();
+    var records=[
+      {dot:'start',line:'done',name:'发起人',status:'提交',statusCls:'start',time:'2026-06-30 18:52',users:[exactUser('周明','周','zt24701','2026-06-30 18:52')],action:'提交',boxText:'提交',suppressUserStatus:true,inlineWorkNo:true,actionCls:'gray'},
+      {dot:'done',line:'done',name:'直接上级',duration:'2小时',status:'已处理',statusCls:'done',time:'2026-06-30 19:00-2026-06-30 21:00',users:[exactUser('朱雨儿','朱','zt23432','2026-06-30 21:00')],action:'同意',boxHtml:'<span class="tr-ap-box-ok">同意</span>',suppressUserStatus:true,inlineWorkNo:true,actionCls:'gray'}
+    ];
+    if(status==='pd'){
+      records.push({type:'pendingLite',nodeCls:'pending-tail',name:'HRBP',approver:'黄东升',initial:'黄',workNo:'WX21197',arrive:'2026-07-01 09:10',fullDateMeta:true,workNoAsDesc:true,hideDuration:true});
+    }else if(status==='ok'){
+      records.push({dot:'done',line:'done',name:'HRBP',duration:'1小时',status:'已处理',statusCls:'done',time:'2026-07-01 09:10-2026-07-01 10:05',users:[exactUser('黄东升','黄','WX21197','2026-07-01 10:05')],action:'同意',boxHtml:'<span class="tr-ap-box-ok">同意</span>',suppressUserStatus:true,inlineWorkNo:true,actionCls:'gray'});
+      records.push({type:'end',name:'结束',time:'2026-07-01 10:05',fullDateMeta:true});
+    }else if(status==='bh'){
+      records.push({dot:'reject',line:'reject',name:'HRBP',duration:'1小时',status:'驳回',statusCls:'reject',nodeCls:'reject',time:'2026-07-01 09:10-2026-07-01 10:05',users:[exactUser('黄东升','黄','WX21197','2026-07-01 10:05')],action:'驳回到发起人',actionCls:'reject',note:'请补充晋升见习实际结束日期后重新提交。'});
+    }else if(status==='btg'){
+      records.push({dot:'disagree',line:'disagree',name:'HRBP',duration:'1小时',status:'不同意',statusCls:'disagree',nodeCls:'reject',time:'2026-07-01 09:10-2026-07-01 10:05',users:[exactUser('黄东升','黄','WX21197','2026-07-01 10:05')],action:'不同意',actionCls:'disagree',note:'见习期绩效材料不完整，暂不通过。'});
+    }else{
+      records.push({dot:'void',line:'void',name:'流程管理员',duration:'1小时',status:'已作废',statusCls:'void',time:'2026-07-01 09:10-2026-07-01 10:05',users:[exactUser('系统管理员','管','admin','2026-07-01 10:05')],action:'作废',actionCls:'void',note:'当前单据因审批配置变化被作废。'});
+    }
+    try{trApRenderOrigin({name:'周明',initial:'周',workNo:'zt24701',time:'2026-06-30 18:52'});}catch(e){}
+    box.innerHTML=records.map(function(item,idx){return trApNode(item,idx===records.length-1);}).join('');
+  };
+
+  function setWheelFromActual(){
+    var text=safe((document.getElementById('trPromoAp_ActualEnd')||{}).textContent);
+    var parsed=parseDate(text) || parseDate(safe((document.getElementById('trPromoAp_End')||{}).textContent)) || new Date();
+    window.trDateTimeWheel={y:String(parsed.getFullYear()),m:pad2(parsed.getMonth()+1),d:pad2(parsed.getDate()),h:'00',min:'00'};
+  }
+  function centerDateTime(){
+    document.querySelectorAll('#trDateTimeSheet .tr-dt-col').forEach(function(col){
+      var sel=col.querySelector('.tr-dt-opt.sel');
+      if(sel) col.scrollTop=Math.max(0,sel.offsetTop-(col.clientHeight-sel.offsetHeight)/2);
+    });
+  }
+  var priorCloseAll=window.closeAllTrSheets;
+  window.closeAllTrSheets=function(){
+    var app=document.getElementById('app');
+    if(app) app.classList.remove('tr-v85-promo-ap-date-active');
+    window.trPromoApDateTimePicking=false;
+    return priorCloseAll ? priorCloseAll.apply(this,arguments) : undefined;
+  };
+  window.trPromoApOpenActualEndDateTimeSheet=function(){
+    if(!canEditActualEnd()) return;
+    if(typeof priorCloseAll==='function') priorCloseAll();
+    setWheelFromActual();
+    if(typeof trRenderDateTimeWheel==='function') trRenderDateTimeWheel();
+    var title=document.querySelector('#trDateTimeSheet .sh-title');
+    if(title) title.textContent='选择晋升见习实际结束日期';
+    window.trPromoApDateTimePicking=true;
+    var app=document.getElementById('app');
+    var mask=document.getElementById('trSheetMask');
+    var sheet=document.getElementById('trDateTimeSheet');
+    if(app) app.classList.add('tr-v85-promo-ap-date-active');
+    if(mask) mask.classList.add('show');
+    if(sheet){sheet.classList.remove('compact-pick');sheet.classList.add('show');}
+    setTimeout(centerDateTime,30);
+  };
+  var priorConfirmDateTime=window.trConfirmDateTime;
+  window.trConfirmDateTime=function(){
+    if(window.trPromoApDateTimePicking && document.getElementById('dt-ap-promotion') && document.getElementById('dt-ap-promotion').classList.contains('show')){
+      var date=window.trDateTimeWheel.y+'-'+window.trDateTimeWheel.m+'-'+window.trDateTimeWheel.d;
+      window.trPromoApprovalActualEnd=date;
+      var el=document.getElementById('trPromoAp_ActualEnd');
+      if(el){el.textContent=date;el.classList.remove('tr-placeholder');}
+      if(typeof window.closeAllTrSheets==='function') window.closeAllTrSheets();
+      else if(typeof priorCloseAll==='function') priorCloseAll();
+      window.trPromoApRenderForm();
+      return;
+    }
+    return priorConfirmDateTime ? priorConfirmDateTime.apply(this,arguments) : undefined;
+  };
+  var priorClearDateTime=window.trClearDateTime;
+  window.trClearDateTime=function(){
+    if(window.trPromoApDateTimePicking && document.getElementById('dt-ap-promotion') && document.getElementById('dt-ap-promotion').classList.contains('show')){
+      window.trPromoApprovalActualEnd='';
+      var el=document.getElementById('trPromoAp_ActualEnd');
+      if(el){el.textContent='请选择';el.classList.add('tr-placeholder');}
+      if(typeof window.closeAllTrSheets==='function') window.closeAllTrSheets();
+      else if(typeof priorCloseAll==='function') priorCloseAll();
+      window.trPromoApRenderForm();
+      return;
+    }
+    return priorClearDateTime ? priorClearDateTime.apply(this,arguments) : undefined;
+  };
+
+  function createUrgeTodo(){
+    if(typeof AP_DATA==='undefined' || typeof TODO_DATA==='undefined') return;
+    var source=(typeof _apActionItem!=='undefined' && isPromoItem(_apActionItem) && _apActionItem) || firstPromoAp();
+    if(!source) return;
+    var baseTodo=firstPromoTodo() || {};
+    var applicant=promoApplicant(source);
+    var now=(typeof trNowMinuteText==='function') ? trNowMinuteText() : '2026-07-01 12:00';
+    var subject=source.subject || baseTodo.processName || '晋升见习转正';
+    var duplicate=AP_DATA.some(function(d){return isPromoItem(d) && d.urged && d.name===applicant && d.status==='pd' && Number(d.tab)===0;});
+    if(!duplicate){
+      AP_DATA.unshift({initiator:source.initiator || baseTodo.initiator || '我',name:applicant,subject:subject,personInfo:source.personInfo || baseTodo.personInfo || applicant,type:'hr',typeLabel:source.typeLabel || baseTodo.flowText || '人事',time:now,status:'pd',statusLabel:'审批中',tab:0,detail:'dt-ap-promotion',currentHandler:'黄东升（WX21197）',currentHandlerNo:'WX21197',node:'HRBP',urged:true});
+      TODO_DATA.unshift({flowKey:'hr',flowText:baseTodo.flowText || source.typeLabel || '人事',initiator:source.initiator || baseTodo.initiator || '我',applicant:applicant,processName:baseTodo.processName || subject,personInfo:source.personInfo || baseTodo.personInfo || applicant,arriveAt:now+':00',detail:'dt-ap-promotion',urged:true});
+    }
+  }
+  var priorConfirmApConfirm=window.confirmApConfirm;
+  window.confirmApConfirm=function(){
+    if(typeof _apConfirmAction!=='undefined' && _apConfirmAction==='cuiban'){
+      if(typeof closeApConfirmModal==='function') closeApConfirmModal();
+      createUrgeTodo();
+      if(typeof closeDetail==='function') closeDetail('dt-ap-promotion');
+      if(typeof closeDetail==='function') closeDetail('dt-ap-transfer');
+      if(typeof closeDetail==='function') closeDetail('dt-ap-detail');
+      if(typeof switchTab==='function') switchTab(2);
+      setTimeout(function(){
+        if(typeof switchApTab==='function') switchApTab(0);
+        var pg=document.getElementById('pg-approve');
+        if(pg) pg.scrollTop=0;
+        if(typeof renderTodo==='function') renderTodo();
+        if(typeof renderApList==='function') renderApList();
+        if(typeof showTrToast==='function') showTrToast('催办成功','success');
+        if(typeof _apActionItem!=='undefined') _apActionItem=null;
+      },60);
+      return;
+    }
+    return priorConfirmApConfirm ? priorConfirmApConfirm.apply(this,arguments) : undefined;
+  };
+
+  function jumpToSuccess(overlay){
+    if(!overlay || !overlay.classList.contains('show')) return;
+    var page=overlay.closest('.dt-pg');
+    if(!page) return;
+    page.classList.add('tr-v85-success-active');
+    page.scrollTop=0;
+    if(page.scrollTo) page.scrollTo({top:0,left:0,behavior:'auto'});
+    setTimeout(function(){page.scrollTop=0;},30);
+  }
+  function observeSuccess(){
+    document.querySelectorAll('.tr-success-overlay').forEach(function(ov){
+      if(ov.dataset.v85SuccessObserved) return;
+      ov.dataset.v85SuccessObserved='1';
+      new MutationObserver(function(){jumpToSuccess(ov);}).observe(ov,{attributes:true,attributeFilter:['class']});
+      jumpToSuccess(ov);
+    });
+  }
+  observeSuccess();
+  var priorPromoCloseSuccess=window.trPromoCloseSuccess;
+  window.trPromoCloseSuccess=function(which){
+    var ret=priorPromoCloseSuccess ? priorPromoCloseSuccess.apply(this,arguments) : undefined;
+    var cfg=(typeof _trPromoCfg!=='undefined' && _trPromoCfg[which]) || null;
+    var pg=cfg && document.getElementById(cfg.pageId);
+    if(pg) pg.classList.remove('tr-v85-success-active');
+    return ret;
+  };
+  try{
+    if(typeof AP_DATA!=='undefined'){
+      AP_DATA.forEach(function(item){
+        if(isPromoItem(item) && item.status==='pd'){
+          item.currentHandler=item.currentHandler || '黄东升（WX21197）';
+          item.currentHandlerNo=item.currentHandlerNo || 'WX21197';
+          item.node=item.node || 'HRBP';
+        }
+      });
+    }
+    if(typeof renderTodo==='function') renderTodo();
+    if(typeof renderApList==='function') renderApList();
+  }catch(e){}
+})();
+</script>
 </body></html>
